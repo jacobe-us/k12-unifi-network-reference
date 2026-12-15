@@ -1,12 +1,16 @@
 # K-12 UniFi Network Reference & School GRC Toolkit
 
-A sanitized, real-world-based reference for documenting and assessing a **K-12 school network built on UniFi** (UDM-class gateway, zone-based firewall), plus a **governance, risk and compliance (GRC) toolkit** that maps network controls to the frameworks and laws U.S. schools actually answer to.
+If a school has separate staff and student Wi-Fi names, are the two groups actually on different networks?
 
-Everything about the example school is **fictional**. The structure, the kinds of settings recorded and the kinds of findings are taken from a real assessment of a small K-8 charter school; all names, addresses, IPs, SSIDs, device names and counts have been changed. See [SANITIZATION.md](SANITIZATION.md).
+In this example, both SSIDs put clients on VLAN 100. The displays are on the server VLAN. Those are two things I'd want to know before changing any firewall rules.
 
-## Follow one change from finding to verification
+I based this on a K–8 network review. Northwind Academy is fictional. See [what I changed before publishing](SANITIZATION.md).
 
-Start with the [logical topology](example-school/topology.md). Follow the shared student and staff network into the [gap assessment](example-school/07-gap-assessment.md), then use the [change worksheet](grc/change-workbook.md) to plan a pilot and record the outcome. Keep completed worksheets private.
+## Trace a connection
+
+1. Pick a device and follow it from the [SSID](example-school/03-wifi.md) to the [VLAN and zone](example-school/topology.md).
+2. Compare the [firewall settings](example-school/04-firewall-zones.md) with [Ubiquiti's zone guide](https://help.ui.com/hc/en-us/articles/115003173168-Zone-Based-Firewalls-in-UniFi). Check the direction of the connection. If both devices are on the same subnet, check whether the traffic even crosses the gateway.
+3. Read the [gap assessment](example-school/07-gap-assessment.md). Use the [change worksheet](grc/change-workbook.md) to record what worked before the change, what you tested afterward and how you'd back it out.
 
 For managed iPads, pair the network checks with the [Mosyle network and filtering baseline](https://github.com/jacobe-us/k12-mosyle-ipad-baseline/blob/main/docs/network-and-filtering.md).
 
@@ -14,7 +18,7 @@ For managed iPads, pair the network checks with the [Mosyle network and filterin
 
 - School IT staff and MSP technicians who inherit a UniFi network and need to document it
 - Tech directors preparing for a cyber-insurance renewal, a board report or a K12 SIX / CISA self-assessment
-- Anyone who wants a worked example of turning a firewall config into a prioritized, framework-referenced remediation plan
+- Administrators who need to explain which changes should come first and why
 
 ## Contents
 
@@ -35,7 +39,7 @@ For managed iPads, pair the network checks with the [Mosyle network and filterin
 
 | File | Use it to |
 |---|---|
-| [grc/01-compliance-primer.md](grc/01-compliance-primer.md) | Understand which laws, programs and frameworks apply to a U.S. (and Minnesota) school and what each one actually asks of IT |
+| [grc/01-compliance-primer.md](grc/01-compliance-primer.md) | Understand which laws, programs and frameworks apply to a U.S. (and Minnesota) school and what IT may need to document |
 | [grc/02-framework-crosswalk.md](grc/02-framework-crosswalk.md) | Map each network/IT control to CIS v8.1, NIST CSF 2.0, CISA CPGs, K12 SIX, and the legal driver |
 | [grc/03-self-assessment.md](grc/03-self-assessment.md) | Score your own school (blank checklist, evidence column, remediation plan template) |
 
@@ -46,12 +50,12 @@ For managed iPads, pair the network checks with the [Mosyle network and filterin
 3. Use [grc/02-framework-crosswalk.md](grc/02-framework-crosswalk.md) to cite the right control for each gap.
 4. Turn the gaps into a remediation plan ordered by effort × impact, like section "Prioritized remediation plan" in the worked example.
 
-> **Your real documentation is security-sensitive.** A real network map tells an attacker where the servers, cameras and management interfaces are. Keep it in a private repo or document store with limited access, and never commit passwords, PSKs, RADIUS secrets, VPN keys, API tokens or client MAC addresses.
+> Keep your completed worksheets and network diagrams private. Leave passwords, PSKs, RADIUS secrets, VPN keys, API tokens and client MAC addresses out of Git.
 
 ## Accuracy notes
 
-- Control IDs (CIS v8.1 safeguards, NIST CSF 2.0 subcategories) are given as a convenience. Check them against the official documents before quoting them in a formal report.
-- K12 SIX and CISA CPG numbering changes between editions (K12 SIX updates yearly; CISA released CPG 2.0 in December 2025), so this repo references them **by protection/goal name**.
+- Before citing a control in a report, verify the ID and wording against the edition you're using. Start with the [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) for the CSF references and [CIS Controls v8.1](https://www.cisecurity.org/controls/v8-1) for the safeguards.
+- I use protection and goal names for K12 SIX and CISA so you can look them up across editions.
 - The legal summaries are plain-English orientation for IT staff, **not legal advice**. Confirm obligations with your school's attorney, data-practices compliance official, or E-Rate consultant.
 - Snapshot of law and guidance: December 2026.
 
