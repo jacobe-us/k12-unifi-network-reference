@@ -4,6 +4,12 @@ A sanitized, real-world-based reference for documenting and assessing a **K-12 s
 
 Everything about the example school is **fictional**. The structure, the kinds of settings recorded and the kinds of findings are taken from a real assessment of a small K-8 charter school; all names, addresses, IPs, SSIDs, device names and counts have been changed. See [SANITIZATION.md](SANITIZATION.md).
 
+## Follow one change from finding to verification
+
+Start with the [logical topology](example-school/topology.md). Follow the shared student and staff network into the [gap assessment](example-school/07-gap-assessment.md), then use the [change worksheet](grc/change-workbook.md) to plan a pilot and record the outcome. Keep completed worksheets private.
+
+For managed iPads, pair the network checks with the [Mosyle network and filtering baseline](https://github.com/jacobe-us/k12-mosyle-ipad-baseline/blob/main/docs/network-and-filtering.md).
+
 ## Who this is for
 
 - School IT staff and MSP technicians who inherit a UniFi network and need to document it
