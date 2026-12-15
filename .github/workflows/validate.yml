@@ -1,0 +1,30 @@
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local Markdown links
+        shell: python
+        run: |
+          import pathlib, re, sys
+          root = pathlib.Path.cwd()
+          broken = []
+          for page in root.rglob('*.md'):
+              for target in re.findall(r'\]\(([^)#]+)', page.read_text(encoding='utf-8-sig')):
+                  if ':' in target:
+                      continue
+                  dest = (page.parent / target).resolve()
+                  if not dest.is_relative_to(root) or not dest.exists():
+                      broken.append(f'{page}: {target}')
+          if broken:
+              sys.exit('\n'.join(broken))
+          print('Local Markdown paths resolved')
