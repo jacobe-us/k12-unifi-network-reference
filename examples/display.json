@@ -1,0 +1,8 @@
+{
+  "observed": {
+    "staff": "allow",
+    "student": "allow",
+    "guest": "deny"
+  },
+  "decision": "stop"
+}

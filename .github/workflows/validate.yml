@@ -28,3 +28,10 @@ jobs:
           if broken:
               sys.exit('\n'.join(broken))
           print('Local Markdown paths resolved')
+      - name: Check tracked files for sensitive data
+        shell: python
+        run: |
+          import runpy
+          runpy.run_path("tools/check_publication.py", run_name="__main__")
+      - name: Validate the sample casting decision
+        run: python tools/check_example.py
