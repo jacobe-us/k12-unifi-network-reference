@@ -9,7 +9,7 @@ jobs:
   validate:
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Check local Markdown links
@@ -35,3 +35,5 @@ jobs:
           runpy.run_path("tools/check_publication.py", run_name="__main__")
       - name: Validate the sample casting decision
         run: python tools/check_example.py
+      - name: Test each role and session outcome
+        run: python tools/test_check_example.py

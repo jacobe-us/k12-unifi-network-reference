@@ -10,3 +10,4 @@ exports/
 *.pcap*
 *.rsc
 *.key
+__pycache__/
