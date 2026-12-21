@@ -1,0 +1,13 @@
+
+
+# Local records and exports
+private/
+exports/
+*.zip
+*.csv
+*.unf
+*.ovpn
+*.pcap*
+*.rsc
+*.key
+__pycache__/

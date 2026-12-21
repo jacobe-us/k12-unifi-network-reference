@@ -1,0 +1,8 @@
+{
+  "observed": {
+    "staff": {"discovery": "allow", "casting": "allow"},
+    "student": {"discovery": "allow", "casting": "allow"},
+    "guest": {"discovery": "deny", "casting": "deny"}
+  },
+  "decision": "stop"
+}

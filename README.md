@@ -66,3 +66,9 @@ Documentation is licensed under [CC BY 4.0](LICENSE). Use it, adapt it, share it
 ## Author
 
 Jacob Engel – IT Field Technician (Systems & Network Administration), K-12 managed services.
+
+## Can the teacher still cast?
+
+Moving a display to a new VLAN can fix one problem and leave the teacher unable to cast. I’d move one spare display first and check it from both staff and student Wi-Fi.
+
+[Try the sample checks](examples/README.md) with `python tools/check_example.py`. The data is fictional.
